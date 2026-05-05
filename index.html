@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy — Promelody</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --border: #1e1e2e;
+      --accent: #7c6af7;
+      --accent2: #f7a26a;
+      --text: #e8e8f0;
+      --muted: #7878a0;
+      --heading-font: 'Playfair Display', serif;
+      --body-font: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(124,106,247,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(247,162,106,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .brand-name {
+      font-family: var(--heading-font);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-family: var(--heading-font);
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .meta-item {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 500;
+      display: block;
+      font-size: 0.9rem;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-top: 0.2rem;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-number {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: var(--heading-font);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    p {
+      color: #b0b0c8;
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+
+    ul {
+      list-style: none;
+      margin: 1rem 0 1rem 0;
+    }
+
+    ul li {
+      color: #b0b0c8;
+      padding: 0.4rem 0 0.4rem 1.5rem;
+      position: relative;
+      font-size: 0.97rem;
+    }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    /* Highlight box */
+    .highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .highlight p {
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-card h3 {
+      font-family: var(--heading-font);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-card a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(1) { animation-delay: 0.05s; }
+    .section:nth-child(2) { animation-delay: 0.10s; }
+    .section:nth-child(3) { animation-delay: 0.15s; }
+    .section:nth-child(4) { animation-delay: 0.20s; }
+    .section:nth-child(5) { animation-delay: 0.25s; }
+    .section:nth-child(6) { animation-delay: 0.30s; }
+    .section:nth-child(7) { animation-delay: 0.35s; }
+    .section:nth-child(8) { animation-delay: 0.40s; }
+
+    @media (max-width: 600px) {
+      header { padding: 2.5rem 0 2rem; }
+      .meta-info { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎵</div>
+      <span class="brand-name">Promelody</span>
+    </div>
+
+    <h1>Privacy <span>Policy</span></h1>
+    <p style="color: var(--muted); margin-top: 0.75rem; font-size: 0.97rem;">
+      How we collect, use, and protect your information when you interact with our Facebook Messenger bot.
+    </p>
+
+    <div class="meta-info">
+      <div class="meta-item">
+        Effective Date
+        <strong>May 5, 2026</strong>
+      </div>
+      <div class="meta-item">
+        Last Updated
+        <strong>May 5, 2026</strong>
+      </div>
+      <div class="meta-item">
+        Platform
+        <strong>Facebook Messenger</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Introduction -->
+  <div class="section">
+    <div class="section-number">01 — Introduction</div>
+    <h2>Who We Are</h2>
+    <p>
+      Promelody ("we", "us", or "our") operates a Facebook Messenger chatbot that provides automated responses to customer inquiries about our music beats, pricing, and ordering process.
+    </p>
+    <p>
+      This Privacy Policy explains what information we collect when you interact with our Messenger bot, how we use it, and your rights regarding your data.
+    </p>
+    <div class="highlight">
+      <p>By sending a message to our Facebook Page, you agree to the practices described in this Privacy Policy. If you do not agree, please do not interact with our Messenger bot.</p>
+    </div>
+  </div>
+
+  <!-- 2. Information We Collect -->
+  <div class="section">
+    <div class="section-number">02 — Data Collection</div>
+    <h2>Information We Collect</h2>
+    <p>When you interact with our Facebook Messenger bot, we may collect the following information:</p>
+    <ul>
+      <li>Your Facebook Page-Scoped ID (PSID) — a unique identifier assigned by Facebook</li>
+      <li>Messages you send to our Page, including text content</li>
+      <li>Timestamps of your messages and our replies</li>
+      <li>Your public Facebook profile name (first name only, used for personalization)</li>
+      <li>Interaction history within our Messenger conversation</li>
+    </ul>
+    <p>
+      We do <strong>not</strong> collect your email address, phone number, payment details, or any sensitive personal information through Messenger unless you voluntarily provide it.
+    </p>
+  </div>
+
+  <!-- 3. How We Use -->
+  <div class="section">
+    <div class="section-number">03 — Data Usage</div>
+    <h2>How We Use Your Information</h2>
+    <p>The information collected is used solely for the following purposes:</p>
+    <ul>
+      <li>To send automated replies to your questions about our beats and services</li>
+      <li>To personalize responses using your first name</li>
+      <li>To route your conversation to the correct response flow (pricing, catalogue, orders)</li>
+      <li>To improve the quality and accuracy of our automated responses</li>
+      <li>To process and fulfill beat purchase orders when you choose to buy</li>
+      <li>To comply with Meta's Platform Terms and applicable laws</li>
+    </ul>
+    <p>
+      We do <strong>not</strong> use your data for advertising, sell it to third parties, or use it for any purpose beyond providing our Messenger service.
+    </p>
+  </div>
+
+  <!-- 4. Data Sharing -->
+  <div class="section">
+    <div class="section-number">04 — Third Parties</div>
+    <h2>Data Sharing & Third Parties</h2>
+    <p>Your data may be processed by the following third-party services as part of operating our bot:</p>
+    <ul>
+      <li><strong>Meta Platforms (Facebook)</strong> — as the messaging infrastructure provider. Subject to Meta's Privacy Policy.</li>
+      <li><strong>Our hosting provider</strong> — the server that runs our bot processes messages temporarily to generate replies.</li>
+    </ul>
+    <p>
+      We do not share your personal information with any other third parties. We do not sell, trade, or rent your information to anyone.
+    </p>
+    <div class="highlight">
+      <p>All message data transmitted through our bot is subject to <a href="https://www.facebook.com/policy.php" style="color: var(--accent2);">Meta's Data Policy</a> in addition to this Privacy Policy.</p>
+    </div>
+  </div>
+
+  <!-- 5. Data Retention -->
+  <div class="section">
+    <div class="section-number">05 — Retention</div>
+    <h2>Data Retention</h2>
+    <p>
+      Conversation logs and message data are retained only as long as necessary to provide our service. Specifically:
+    </p>
+    <ul>
+      <li>Active conversation data is processed in real-time and not permanently stored by default</li>
+      <li>If we store logs for debugging purposes, they are deleted within <strong>30 days</strong></li>
+      <li>Order-related information may be retained for up to <strong>1 year</strong> for legal and accounting purposes</li>
+      <li>You may request deletion of your data at any time (see Section 7)</li>
+    </ul>
+  </div>
+
+  <!-- 6. Meta Platform -->
+  <div class="section">
+    <div class="section-number">06 — Meta Platform</div>
+    <h2>Facebook Messenger & Meta's Role</h2>
+    <p>
+      Our bot operates on the Facebook Messenger platform, which is owned and operated by Meta Platforms, Inc. When you use Messenger to contact us, Meta also processes your data according to their own Privacy Policy.
+    </p>
+    <p>We comply with Meta's Platform Terms including:</p>
+    <ul>
+      <li>We only message users within the 24-hour messaging window unless you have opted in to marketing messages</li>
+      <li>We do not send unsolicited promotional messages</li>
+      <li>We respect all opt-out requests immediately</li>
+      <li>Our bot does not collect data beyond what is necessary for the service</li>
+    </ul>
+  </div>
+
+  <!-- 7. Your Rights -->
+  <div class="section">
+    <div class="section-number">07 — Your Rights</div>
+    <h2>Your Rights & Choices</h2>
+    <p>You have the following rights regarding your data:</p>
+    <ul>
+      <li><strong>Access</strong> — Request a copy of the data we hold about you</li>
+      <li><strong>Deletion</strong> — Request that we delete your conversation data</li>
+      <li><strong>Opt-out</strong> — Stop receiving automated messages by typing "STOP" at any time</li>
+      <li><strong>Correction</strong> — Request that we correct any inaccurate data</li>
+      <li><strong>Portability</strong> — Request your data in a portable format</li>
+    </ul>
+    <p>
+      To exercise any of these rights, contact us using the details in Section 8 below. We will respond within <strong>30 days</strong>.
+    </p>
+    <div class="highlight">
+      <p>You can also block our Page on Facebook at any time, which will immediately stop all automated messages from our bot.</p>
+    </div>
+  </div>
+
+  <!-- 8. Contact -->
+  <div class="section">
+    <div class="section-number">08 — Contact</div>
+    <h2>Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, or wish to exercise your data rights, please contact us:
+    </p>
+    <div class="contact-card">
+      <h3>🎵 Promelody</h3>
+      <p style="margin-bottom: 0.5rem; color: var(--muted); font-size: 0.88rem;">Music Production & Beat Licensing</p>
+      <p>
+        <strong>Facebook Page:</strong><br/>
+        <a href="https://www.facebook.com/Promelody" target="_blank">facebook.com/Promelody</a>
+      </p>
+      <p style="margin-top: 0.75rem;">
+        For privacy-related requests, send us a message on Facebook with the subject: <strong>"Privacy Request"</strong>
+      </p>
+    </div>
+  </div>
+
+  <!-- 9. Changes -->
+  <div class="section">
+    <div class="section-number">09 — Updates</div>
+    <h2>Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. When we make significant changes, we will update the "Last Updated" date at the top of this page.
+    </p>
+    <p>
+      Continued use of our Messenger bot after any changes constitutes acceptance of the updated Privacy Policy.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <span>Promelody</span>. All rights reserved.</p>
+    <p style="margin-top: 0.5rem;">This Privacy Policy applies to Promelody's Facebook Messenger bot only.</p>
+  </div>
+</footer>
+
+</body>
+</html>
